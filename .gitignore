@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+raw/
+work/
+build/
+app/audio/.tts_*
+app/audio/*.m4a
+app/audio/*.aiff

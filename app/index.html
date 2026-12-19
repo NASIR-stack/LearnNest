@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#245b4f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="LearnNest" />
+  <title>LearnNest</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f7f4ec'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23245b4f' stroke-width='2.5'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='20' fill='%231e2421'%3EL%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <div class="masthead-main">
+        <div class="masthead-brand">
+          <button id="menu-toggle" class="plain mobile-only" type="button" aria-expanded="false">Menu</button>
+          <span class="brand">LearnNest</span>
+          <span class="masthead-sub meta">Easy Study Notes, Quizzes &amp; Exam Practice</span>
+        </div>
+        <div class="masthead-meta">
+          <span id="ollama-status" class="meta" title="Model engine status">Engine: Checking...</span>
+          <div id="pomo-widget" class="pomo-bar" aria-live="polite">
+            <span class="meta">Timer:</span>
+            <span id="pomo-label" class="pomo-clock">25:00 Focus</span>
+            <button id="pomo-toggle" class="plain" type="button">Start</button>
+            <button id="pomo-reset" class="plain" type="button">Reset</button>
+          </div>
+          <button id="install-app-btn" class="plain hidden" type="button">Install App</button>
+          <button id="open-welcome-btn" class="plain" type="button">Help Guide</button>
+          <button id="open-settings-btn" class="plain" type="button">Settings</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="battery-warning" class="battery-warn hidden" role="status"></div>
+
+    <div class="workspace">
+      <aside id="sidebar" class="sidebar" aria-label="Lectures and sections">
+        <div class="side-section">
+          <div class="side-label">Lectures</div>
+          <ul id="lecture-list" class="side-list"></ul>
+        </div>
+
+        <div class="side-section">
+          <div class="side-label">Start Here</div>
+          <nav role="tablist" aria-label="Start sections" class="side-nav">
+            <button type="button" role="tab" data-tab="upload" aria-selected="false">Upload PDF</button>
+            <button type="button" role="tab" data-tab="guide" aria-selected="true">Study Guide</button>
+            <button type="button" role="tab" data-tab="checklist" aria-selected="false">Checklist</button>
+          </nav>
+        </div>
+
+        <div class="side-section">
+          <div class="side-label">Practice &amp; Exams</div>
+          <nav role="tablist" aria-label="Practice sections" class="side-nav">
+            <button type="button" role="tab" data-tab="cards" aria-selected="false">Flashcards</button>
+            <button type="button" role="tab" data-tab="quiz" aria-selected="false">Quiz</button>
+            <button type="button" role="tab" data-tab="viva" aria-selected="false">Oral Viva</button>
+            <button type="button" role="tab" data-tab="important" aria-selected="false">Important Questions</button>
+            <button type="button" role="tab" data-tab="mock" aria-selected="false">Mock Exam</button>
+          </nav>
+        </div>
+
+        <div class="side-section">
+          <div class="side-label">Tools</div>
+          <nav role="tablist" aria-label="Study tools" class="side-nav">
+            <button type="button" role="tab" data-tab="weak" aria-selected="false">Weak Spots</button>
+            <button type="button" role="tab" data-tab="glossary" aria-selected="false">Glossary</button>
+            <button type="button" role="tab" data-tab="concept" aria-selected="false">Concept Map</button>
+            <button type="button" role="tab" data-tab="explain" aria-selected="false">Explain Simply</button>
+            <button type="button" role="tab" data-tab="listen" aria-selected="false">Audio &amp; Links</button>
+            <button type="button" role="tab" data-tab="plan" aria-selected="false">Study Plan</button>
+            <button type="button" role="tab" data-tab="search" aria-selected="false">Search</button>
+            <button type="button" role="tab" data-tab="export" aria-selected="false">Export PDF</button>
+            <button type="button" role="tab" data-tab="settings" aria-selected="false">Settings</button>
+          </nav>
+        </div>
+      </aside>
+
+      <main id="main-content" tabindex="-1">
+        <section id="panel" aria-live="polite"></section>
+      </main>
+    </div>
+  </div>
+
+  <div id="welcome-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="welcome-title" class="brand">Welcome to LearnNest</span>
+        <button id="welcome-x-btn" class="plain" type="button" aria-label="Close welcome guide">Close</button>
+      </div>
+      <p class="muted" style="margin-top:0.5rem;">New to LearnNest? Here is what each section does, in 3 simple steps:</p>
+      <div class="modal-list">
+        <div class="modal-item"><strong>1. Upload PDF</strong> — Drop a lecture PDF or folder here like putting a book on a desk. LearnNest reads it and prepares your study pack automatically.</div>
+        <div class="modal-item"><strong>2. Study Guide &amp; Checklist</strong> — Read a clear summary of your lecture and check off topics before class or exams.</div>
+        <div class="modal-item"><strong>3. Flashcards, Quiz &amp; Oral Viva</strong> — Flip cards, take instant multiple-choice quizzes, and practice oral exam answers.</div>
+        <div class="modal-item"><strong>4. Important Questions &amp; Mock Exam</strong> — View likely exam questions with marking points, take timed practice exams, or print a PDF paper.</div>
+        <div class="modal-item"><strong>5. Settings</strong> — Change sound effects (typing, page flip, book drop), Night Paper theme, and AI speed anytime.</div>
+      </div>
+      <div class="modal-foot">
+        <label class="welcome-check-lbl">
+          <input type="checkbox" id="welcome-dont-show" />
+          Don't show this welcome guide again
+        </label>
+        <div class="actions-row" style="margin-top:0;">
+          <button id="welcome-upload-btn" class="plain" type="button">Go to Upload PDF</button>
+          <button id="welcome-close-btn" class="plain" type="button">Start Studying</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

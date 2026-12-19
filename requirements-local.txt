@@ -1,0 +1,11 @@
+fastapi==0.168.1
+uvicorn==0.57.0
+ollama==0.6.5
+httpx==0.29.0
+pypdf==7.4.0
+python-pptx==1.0.2
+python-multipart==0.0.34
+Markdown==3.11.4
+pillow==13.0.0
+pytesseract==0.3.13
+weasyprint==70.0

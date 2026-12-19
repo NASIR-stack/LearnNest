@@ -1,0 +1,106 @@
+@font-face {
+  font-family: "JMH";
+  src: url("../app/fonts/jmh.ttf");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "JMH";
+  src: url("../app/fonts/jmh-bold.ttf");
+  font-weight: 700;
+}
+
+@page {
+  size: A4;
+  margin: 22mm 20mm;
+  @bottom-center {
+    content: counter(page);
+    font-family: "JMH", "Courier New", monospace;
+    font-size: 9pt;
+  }
+}
+
+body {
+  font-family: "JMH", "Courier New", monospace;
+  font-size: 11pt;
+  line-height: 1.7;
+  color: #1e2421;
+  background: #ffffff;
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+h1 {
+  font-size: 20pt;
+  border-bottom: 2px solid #1b1b1b;
+  padding-bottom: 4pt;
+}
+
+h2 {
+  font-size: 14pt;
+  margin-top: 22pt;
+}
+
+.cover {
+  margin-top: 90mm;
+  text-align: center;
+  border: none;
+}
+
+.cover-sub {
+  text-align: center;
+  font-size: 11pt;
+  color: #555555;
+  margin-top: 10pt;
+}
+
+.pagebreak {
+  page-break-after: always;
+}
+
+li {
+  margin: 3pt 0;
+}
+
+code, pre {
+  font-family: "JMH", "Courier New", monospace;
+  background: #f1ede4;
+  padding: 1pt 3pt;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12pt 0;
+}
+
+th, td {
+  border: 1px solid #1b1b1b;
+  padding: 6pt 8pt;
+  text-align: left;
+  vertical-align: top;
+}
+
+.card-row, .viva-item {
+  border-bottom: 1px solid #1b1b1b;
+  padding: 8pt 0;
+  break-inside: avoid;
+}
+
+.src-tag {
+  color: #245b4f;
+  font-weight: 400;
+  font-size: 9.5pt;
+}
+
+.pdf-q {
+  font-weight: 700;
+  color: #1e2421;
+}
+
+.pdf-a {
+  font-weight: 400;
+  color: #1e2421;
+}
